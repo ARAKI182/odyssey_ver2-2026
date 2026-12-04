@@ -783,6 +783,64 @@ ul, ol {
   letter-spacing: 0.05em;
 }
 
+/* 終了フェーズの開閉見出し */
+.schedule__phase-header--toggle {
+  padding-bottom: 0;
+}
+
+.schedule__phase-toggle {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  width: 100%;
+  padding: 14px 44px 14px 0;
+  position: relative;
+  background: none;
+  border: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.schedule__phase-toggle:hover .schedule__phase-label {
+  color: var(--color-accent);
+}
+
+.schedule__phase-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateY(-50%);
+}
+
+.schedule__phase-icon::before,
+.schedule__phase-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  background: var(--gold-300);
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.schedule__phase-icon::after {
+  transform: rotate(90deg);
+}
+
+.schedule__phase-toggle[aria-expanded="true"] .schedule__phase-icon::after {
+  transform: rotate(0deg);
+}
+
+.schedule__list.is-phase1-collapsed .schedule__item--phase1 {
+  display: none;
+}
+
 .schedule__item {
   display: grid;
   grid-template-columns: 200px 1fr 160px 36px;

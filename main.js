@@ -187,6 +187,25 @@
     return li;
   }
 
+  // 終了したフェーズの見出し（押すとそのフェーズの公演を開閉）
+  function createPhaseToggle(label) {
+    const li = document.createElement('li');
+    li.className = 'schedule__phase-header schedule__phase-header--toggle';
+    li.innerHTML = `
+      <button type="button" class="schedule__phase-toggle" aria-expanded="false">
+        <span class="schedule__phase-label">${label}</span>
+        <span class="schedule__phase-icon" aria-hidden="true"></span>
+      </button>
+    `;
+    const btn = li.querySelector('button');
+    btn.addEventListener('click', () => {
+      const list = li.parentElement;
+      const open = list.classList.toggle('is-phase1-collapsed') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    return li;
+  }
+
   async function loadSchedule() {
     const list = document.getElementById('scheduleList');
     if (!list) return;
@@ -200,8 +219,13 @@
       const phase2 = allShows.filter(s => s.phase === 2);
 
       if (phase1.length > 0) {
-        list.appendChild(createPhaseHeader('PHASE 1 — LIVEHOUSE TOUR', ''));
-        phase1.forEach(show => list.appendChild(createScheduleItem(show)));
+        list.appendChild(createPhaseToggle('PHASE 1 — LIVEHOUSE TOUR'));
+        phase1.forEach(show => {
+          const item = createScheduleItem(show);
+          item.classList.add('schedule__item--phase1');
+          list.appendChild(item);
+        });
+        list.classList.add('is-phase1-collapsed');
       }
 
       if (phase2.length > 0) {
